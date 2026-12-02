@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Smooth page & card transitions */
+@keyframes screenEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gentle breathing & subtle head sway for avatars */
+@keyframes avatarFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-3.5px) rotate(0.9deg);
+  }
+  66% {
+    transform: translateY(-1.5px) rotate(-0.9deg);
+  }
+}
+
+/* Natural blinking */
+@keyframes avatarBlink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.06);
+  }
+}
+
+/* Soft ambient glow pulse */
+@keyframes auraPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.04);
+  }
+}
+
+/* Floating live reactions */
+@keyframes reactionRise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.65);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.18);
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-220px) scale(0.95) rotate(6deg);
+  }
+}
+
+/* Smooth chat message pop */
+@keyframes msgPop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Bouncing typing indicator dots */
+@keyframes typingBounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-screen-enter {
+  animation: screenEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-in {
+  animation: cardFloatIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-avatar-float {
+  animation: avatarFloat 4.8s ease-in-out infinite;
+  transform-origin: center 78%;
+}
+
+.animate-avatar-blink {
+  animation: avatarBlink 4.3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.animate-aura-pulse {
+  animation: auraPulse 3.4s ease-in-out infinite;
+}
+
+.animate-reaction-rise {
+  animation: reactionRise 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-msg-pop {
+  animation: msgPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-typing-dot {
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+/* Clean custom scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+/* Subtle glass card utility */
+.glass-card {
+  background: linear-gradient(180deg, rgba(20, 25, 45, 0.86) 0%, rgba(13, 16, 30, 0.9) 100%);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.app-bg {
+  background-color: #070913;
+  background-image:
+    radial-gradient(900px 500px at 15% -5%, rgba(99, 102, 241, 0.2), transparent 60%),
+    radial-gradient(750px 450px at 88% 8%, rgba(56, 189, 248, 0.14), transparent 55%),
+    radial-gradient(650px 400px at 50% 105%, rgba(16, 185, 129, 0.09), transparent 60%);
+}
