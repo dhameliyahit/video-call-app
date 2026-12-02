@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { RTC_CONFIG } from '../constants/rtcConfig';
+import { getWsUrl } from '../utils/endpoints';
 
 /**
  * Coordinates ephemeral WebSocket signaling, P2P WebRTC media/screen tracks,
@@ -248,8 +249,7 @@ export function useWebRTC({ profile, localStream, isCamOn, isMicOn, audioLevel }
           } catch {}
         }
 
-        const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const ws = new WebSocket(`${wsProto}//${window.location.host}/ws`);
+        const ws = new WebSocket(getWsUrl());
         wsRef.current = ws;
 
         let settled = false;

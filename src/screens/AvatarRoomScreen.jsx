@@ -16,6 +16,7 @@ import AnimatedAvatar from '../components/avatars/AnimatedAvatar';
 import StepProgress from '../components/StepProgress';
 import { generateRoomId, sanitizeRoomInput, buildInviteUrl } from '../utils/roomId';
 import { hashPasscode } from '../utils/crypto';
+import { getApiUrl } from '../utils/endpoints';
 
 export default function AvatarRoomScreen({
   profile,
@@ -48,7 +49,7 @@ export default function AvatarRoomScreen({
       return;
     }
     let cancelled = false;
-    fetch(`/api/room-check?roomId=${encodeURIComponent(cleanId)}`)
+    fetch(getApiUrl(`/api/room-check?roomId=${encodeURIComponent(cleanId)}`))
       .then((r) => r.json())
       .then((data) => {
         if (!cancelled) {
