@@ -9,6 +9,7 @@ import { createEphemeralStore } from './db.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist');
 const PORT = Number(process.env.PORT || 3001);
+const HOST = process.env.HOST || '0.0.0.0';
 const MAX_PEERS_PER_ROOM = 2; // Optimized 1-on-1 P2P WebRTC
 
 const store = createEphemeralStore();
@@ -290,6 +291,6 @@ function shutdown() {
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 
-server.listen(PORT, () => {
-  console.log(`[ZeroMeet Signaling] RAM-optimized ephemeral server listening on http://localhost:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`[ZeroMeet Signaling] RAM-optimized ephemeral server listening on http://${HOST}:${PORT}`);
 });
